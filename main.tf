@@ -11,6 +11,17 @@ provider "aws" {
   region = var.aws_region
 }
 
+
+terraform {
+  backend "s3" {
+    bucket       = "terraform-mo-tfstate"
+    key          = "dev/api/terraform.tfstate"
+    region       = "us-east-1"
+    use_lockfile = true
+    encrypt      = false
+  }
+}
+
 # DynamoDB Table
 resource "aws_dynamodb_table" "user_table" {
   name         = "userserverless"
